@@ -21,4 +21,8 @@ public class SceneLoader : MonoBehaviour
     {
         SceneManager.LoadScene("Collection room");
     }
+    public void OpenCredits()
+    {
+        SceneManager.LoadScene("Credits");
+    }
 }
