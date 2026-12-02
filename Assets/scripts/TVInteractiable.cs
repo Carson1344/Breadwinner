@@ -7,6 +7,7 @@ public class TVInteractable : MonoBehaviour
     public static bool hasInteractedWithTV = false; // Static variable to track interaction
     public GameObject tvSS;
     public GameObject hud;
+    public AudioSource gameMusic;
 
     // Detects mouse click on the TV GameObject
     private void OnMouseDown()
@@ -32,6 +33,7 @@ public class TVInteractable : MonoBehaviour
        tvSS.SetActive(true); // Activate the TV screen GameObject
          hud.SetActive(false); // Deactivate the HUD GameObject
         Time.timeScale = 0f; // Pause the game
+        gameMusic.Stop();
     }
 
     public void TUrnOffTv()
@@ -40,5 +42,6 @@ public class TVInteractable : MonoBehaviour
         tvSS.SetActive(false); // Activate the TV screen GameObject
         hud.SetActive(true); // Deactivate the HUD GameObject
         Time.timeScale = 1f; // Resume the game
+        gameMusic.Play();
     }
 }

@@ -632,6 +632,7 @@ GameObject:
   - component: {fileID: 639365372}
   - component: {fileID: 639365371}
   - component: {fileID: 639365370}
+  - component: {fileID: 639365375}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -746,6 +747,32 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &639365375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639365369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fa90d687c2cf49468083b79c4fad9f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecretCollectible
+  collectibleID: 
+  roomDisplays:
+  - collectibleID: CD
+    deactivatedArtObject: {fileID: 188892096}
+  - collectibleID: ND
+    deactivatedArtObject: {fileID: 1458838671}
+  - collectibleID: BD
+    deactivatedArtObject: {fileID: 634801458}
+  - collectibleID: CODS
+    deactivatedArtObject: {fileID: 1097378115}
+  - collectibleID: FD
+    deactivatedArtObject: {fileID: 794707631}
+  - collectibleID: DS
+    deactivatedArtObject: {fileID: 2075204611}
 --- !u!1 &794707631
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,6 +1500,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1458838671}
   m_CullTransparentMesh: 1
+--- !u!1 &1499012459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1499012460}
+  m_Layer: 0
+  m_Name: RoomManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1499012460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499012459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.4502, y: 0, z: 32.81789}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1518873227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1907,3 +1965,4 @@ SceneRoots:
   - {fileID: 639365374}
   - {fileID: 1518873230}
   - {fileID: 982263879}
+  - {fileID: 1499012460}
