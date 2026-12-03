@@ -24,7 +24,7 @@ public class Collectible : MonoBehaviour
         {
             // NEW: Find the HUD manager and add to the counter
             HUDManager hud = FindFirstObjectByType<HUDManager>();
-            totalCollected++; 
+            totalCollected++;
             if (hud != null)
             {
                 hud.AddCollectible();

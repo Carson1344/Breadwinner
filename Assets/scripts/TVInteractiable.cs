@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TVInteractable : MonoBehaviour
 {
@@ -23,15 +22,15 @@ public class TVInteractable : MonoBehaviour
         {
             hasInteractedWithTV = true; // Set the static variable to true
             TriggerSceneChange();
-            
+
         }
     }
 
     private void TriggerSceneChange()
     {
-       // SceneManager.LoadScene(tvSceneName);
-       tvSS.SetActive(true); // Activate the TV screen GameObject
-         hud.SetActive(false); // Deactivate the HUD GameObject
+        // SceneManager.LoadScene(tvSceneName);
+        tvSS.SetActive(true); // Activate the TV screen GameObject
+        hud.SetActive(false); // Deactivate the HUD GameObject
         Time.timeScale = 0f; // Pause the game
         gameMusic.Stop();
     }

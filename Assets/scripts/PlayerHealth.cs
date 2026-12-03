@@ -1,40 +1,27 @@
+
 using UnityEngine;
-using UnityEngine.SceneManagement; 
+using UnityEngine.SceneManagement;
+
 public class PlayerHealth : MonoBehaviour
 {
-    public int maxHealth = 100;
-    private int currentHealth;
+    public string gameOver = "Game over";
 
-    // Type the EXACT name of your Game Over scene in the Inspector
-    public string gameOver= "Game over";
-
-    void Start()
-    {
-        currentHealth = maxHealth;
-    }
-
+    // Keeps EnemyAttack.cs happy and triggers instant death if called
     public void TakeDamage(int damageAmount)
     {
-        currentHealth -= damageAmount;
+        Die();
+    }
 
-        if (currentHealth <= 0)
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Enemy"))
         {
             Die();
         }
     }
 
-    void Die()
+    public void Die()
     {
-       
-
-        // 3. This line triggers the scene swap
         SceneManager.LoadScene(gameOver);
-    }
-
-    private void OnControllerColliderHit(ControllerColliderHit hit)
-    {
-        
-        if (hit.gameObject.CompareTag("Enemy"))
-           TakeDamage(1);
     }
 }

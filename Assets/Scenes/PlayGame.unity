@@ -42860,6 +42860,7 @@ GameObject:
   - component: {fileID: 600232918}
   - component: {fileID: 600232921}
   - component: {fileID: 600232920}
+  - component: {fileID: 600232922}
   m_Layer: 0
   m_Name: CinemachineCamera (1)
   m_TagString: Untagged
@@ -42887,8 +42888,8 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 1745575566}
-    LookAtTarget: {fileID: 1178325859}
+    TrackingTarget: {fileID: 1629968570}
+    LookAtTarget: {fileID: 1629968570}
     CustomLookAtTarget: 1
   Lens:
     FieldOfView: 29.3
@@ -42918,8 +42919,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 600232915}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.07474388, y: -0.03310974, z: 0.0024830692, w: 0.99664986}
-  m_LocalPosition: {x: -19.56964, y: 0.8230001, z: -28.21418}
+  m_LocalRotation: {x: 0.16463485, y: -0.18671046, z: 0.031755183, w: 0.9680011}
+  m_LocalPosition: {x: -18.97597, y: 1.1780895, z: -28.116295}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42964,6 +42965,36 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
+--- !u!114 &600232922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600232915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7de3aefa901374ba29464584a3109a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDecollider
+  CameraRadius: 0.4
+  Decollision:
+    Enabled: 0
+    ObstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    UseFollowTarget:
+      Enabled: 0
+      YOffset: 0
+    Damping: 0.5
+    SmoothingTime: 0
+  TerrainResolution:
+    Enabled: 1
+    TerrainLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    MaximumRaycast: 10
+    Damping: 0.5
 --- !u!43 &600755361
 Mesh:
   m_ObjectHideFlags: 0
@@ -59489,7 +59520,7 @@ GameObject:
   - component: {fileID: 1019140763}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59637,8 +59668,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1019140762}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.07474388, y: -0.03310974, z: 0.0024830692, w: 0.99664986}
-  m_LocalPosition: {x: 3.5358098, y: 1.1530001, z: -2.0630002}
+  m_LocalRotation: {x: 0.16463485, y: -0.18671046, z: 0.031755183, w: 0.9680011}
+  m_LocalPosition: {x: 4.12948, y: 1.5080895, z: -1.9651153}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66188,7 +66219,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -66999,11 +67030,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
---- !u!4 &1178325859 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7111123681889283261, guid: 2cdb08e712057fe4d9d28688d1ab127f, type: 3}
-  m_PrefabInstance: {fileID: 4413013338599725119}
-  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1179196598
 Mesh:
   m_ObjectHideFlags: 0
@@ -93685,6 +93711,53 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1629968569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1629968570}
+  - component: {fileID: 1629968571}
+  m_Layer: 0
+  m_Name: CameraPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1629968570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629968569}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.008965793, y: -0.155135, z: -0.0014080134, w: 0.98785156}
+  m_LocalPosition: {x: 0, y: 0.95, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1745575566}
+  m_LocalEulerAnglesHint: {x: -1.04, y: -17.85, z: 0}
+--- !u!114 &1629968571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629968569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 725562ace6d1f684ca1b0d5170e85c4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DragLook
+  sensitivity: 0.25
+  minPitch: -30
+  maxPitch: 65
 --- !u!1 &1630229841
 GameObject:
   m_ObjectHideFlags: 0
@@ -96444,7 +96517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b4c00f805eb9134d85c48bd3f8ae7bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFollow
-  speed: 2.04
+  speed: 1.36
   requiredCollectibles: 10
 --- !u!65 &1685469996
 BoxCollider:
@@ -96461,12 +96534,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.2139683, y: 1, z: 1.1678619}
+  m_Center: {x: -0.01982212, y: 0, z: -0.005800247}
 --- !u!23 &1685469997
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -96550,7 +96623,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.51
-  m_Speed: 3.5
+  m_Speed: 2.74
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -101429,7 +101502,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fccca1a0a07de642ac7af978e8d3ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 1
   gameOver: Game over
 --- !u!114 &1745575575
 MonoBehaviour:
@@ -122283,9 +122355,16 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5553737542839621275, guid: 2cdb08e712057fe4d9d28688d1ab127f, type: 3}
+      propertyPath: camTransform
+      value: 
+      objectReference: {fileID: 1629968570}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2639919233445995741, guid: 2cdb08e712057fe4d9d28688d1ab127f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1629968570}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3452343515365080679, guid: 2cdb08e712057fe4d9d28688d1ab127f, type: 3}
       insertIndex: -1

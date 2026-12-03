@@ -2,35 +2,45 @@ using UnityEngine;
 
 public class Movement : MonoBehaviour
 {
-    // Adjust speed and rotation directly in the Unity Inspector
     public float moveSpeed = 5f;
-    public float rotationSpeed = 720f; // Degrees per second
+    public float rotationSpeed = 720f;
+    public Transform camTransform; // Now visible in the Inspector!
     private CharacterController cc;
 
     private void Start()
     {
-        cc = GetComponent<CharacterController> ();
+        cc = GetComponent<CharacterController>();
+
+        // Automatically grabs MainCamera if you didn't drag one in manually
+        if (camTransform == null && Camera.main != null)
+        {
+            camTransform = Camera.main.transform;
+        }
     }
+
     void Update()
     {
-        // Gets WASD or Arrow Key inputs (-1 to 1)
+        if (camTransform == null) return; // Prevents crashes if unassigned
+
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
 
-        // Calculate direction based on player input
-        Vector3 movement = new Vector3(moveX, 0f, moveZ);
+        Vector3 inputDir = new Vector3(moveX, 0f, moveZ);
 
-        // Only move and rotate if there is actual input
-        if (movement.sqrMagnitude > 0.001f)
+        if (inputDir.sqrMagnitude > 0.001f)
         {
-            // Move the object smoothly over time
-            //transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
-            cc.Move(movement * moveSpeed * Time.deltaTime);
+            Vector3 camForward = camTransform.forward;
+            Vector3 camRight = camTransform.right;
+            camForward.y = 0f;
+            camRight.y = 0f;
+            camForward.Normalize();
+            camRight.Normalize();
 
-            // Calculate the target rotation based on movement direction
-            Quaternion targetRotation = Quaternion.LookRotation(movement, Vector3.up);
+            Vector3 moveDir = (camForward * moveZ + camRight * moveX).normalized;
 
-            // Smoothly rotate towards the target direction
+            cc.Move(moveDir * moveSpeed * Time.deltaTime);
+
+            Quaternion targetRotation = Quaternion.LookRotation(moveDir, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
